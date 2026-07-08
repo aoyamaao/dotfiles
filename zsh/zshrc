@@ -3,14 +3,6 @@
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
-# Powerlevel10k Instant Prompt (Initialization)
-# ------------------------------------------------------------------------------
-# プロンプトの高速表示機能。 ユーザーの入力を求める設定はこれより上に記述する
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
-
-# ------------------------------------------------------------------------------
 # Environment Variables & PATH
 # ------------------------------------------------------------------------------
 # --- PATH Settings ---
@@ -57,12 +49,6 @@ setopt hist_verify
   && source ~/.nix-profile/share/fzf/completion.zsh
 export FZF_DEFAULT_COMMAND="fd --type file --hidden --exclude .git"
 
-# --- Powerlevel10k ---
-# テーマを読み込む
-source ~/powerlevel10k/powerlevel10k.zsh-theme
-# 設定ファイルを読み込む
-[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-
 # --- Zsh Plugins ---
 # zsh-autosuggestions (コマンド履歴からの入力補完)
 [ -r ~/.nix-profile/share/zsh-autosuggestions/zsh-autosuggestions.zsh ] \
@@ -96,3 +82,8 @@ fpath=(~/.zfunc $fpath)
 for func in ~/.zfunc/*(.N); do
   autoload -Uz ${func:t}
 done
+
+# ------------------------------------------------------------------------------
+# UI
+# ------------------------------------------------------------------------------
+eval "$(starship init zsh)"
