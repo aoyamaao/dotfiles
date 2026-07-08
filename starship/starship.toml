@@ -1,0 +1,88 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+format = """
+[╭─](bold yuki) \
+$directory ──── \
+${custom.github}\
+$git_branch\
+$git_status\
+$fill\
+$cmd_duration\
+$time 
+[╰─](bold yuki)\
+$status\
+$character"""
+
+palette = "ao"
+
+[palettes.ao]
+yuki = "#99A9C2"
+hisui = "#38B48B"
+asagi = "#33A6B8"
+tokiwa = "#44B875"
+botan = "#FF5375"
+# git status
+sora = "#12C4FF"
+midori = "#0CB880"
+mikan = "#FFB600"
+beni = "#C81D3A"
+nibi = "#8F939C"
+ayame = "#CC7DB1"
+
+[character]
+success_symbol = "[❯](bold tokiwa)"
+error_symbol = "[✗](bold botan)"
+
+[status]
+disabled = false
+format = " [$status](bold botan) "
+
+[os]
+disabled = false
+format = "[$symbol ]($style)"
+style = "bold yuki"
+
+[os.symbols]
+Macos = "\uf179"
+Linux = "\uebc6"
+
+[directory]
+format = "[\uf07b](bold asagi) [$path](bold yuki)[$read_only]($read_only_style) "
+truncate_to_repo = false
+truncation_length = 100
+
+[custom.github]
+command = "echo ''"
+when = "git config --get remote.origin.url 2>/dev/null | grep -q 'github.com'"
+format = "[\uf113 ](bold asagi)"
+
+[git_branch]
+format = "[$symbol](bold hisui) [$branch(:$remote_branch)](bold yuki) "
+always_show_remote = false
+symbol = "\uf418"
+
+[git_status]
+format = "($ahead_behind )$modified$staged$untracked$deleted$renamed$stashed$conflicted"
+ahead = "[⇡$count](bold sora)"
+behind = "[⇣$count](bold mikan)"
+diverged = "[⇕⇡$ahead_count⇣$behind_count](bold beni)"
+modified = "[!$count](bold midori) "
+staged = "[+$count](bold nibi) "
+untracked = "[?$count](bold ayame) "
+deleted = "[✘$count](bold beni) "
+renamed = "[»$count](bold midori) "
+stashed = "[\\$$count](bold asagi) "
+conflicted = "[=$count](bold beni) "
+
+[fill]
+symbol = "─"
+style = "bold yuki"
+
+[cmd_duration]
+min_time = 1_000
+format = " [\U000F199F](bold tokiwa) [$duration](bold yuki) "
+
+[time]
+disabled = false
+time_format = "%T"
+format = "[\ue384](bold asagi) [$time](bold yuki)"
