@@ -2,7 +2,7 @@
 
 format = """
 [╭─](bold yuki) \
-$directory ──── \
+$directory\
 ${custom.github}\
 $git_branch\
 $git_status\
