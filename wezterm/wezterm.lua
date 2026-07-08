@@ -3,16 +3,16 @@ local config = wezterm.config_builder()
 local act = wezterm.action
 
 config.font = wezterm.font_with_fallback({
-	"JetBrains Mono",
+	"JetBrainsMono Nerd Font Mono",
 	"Hiragino Sans",
 })
 
 config.color_scheme = "Tokyo Night Moon"
-config.font_size = 16
+config.font_size = 20
 
 config.window_frame = {
-	font = wezterm.font("JetBrains Mono"),
-	font_size = 16,
+	font = wezterm.font("JetBrainsMono Nerd Font Mono"),
+	font_size = 20,
 }
 
 config.use_fancy_tab_bar = true
