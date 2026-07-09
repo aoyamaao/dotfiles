@@ -85,4 +85,4 @@ format = " [\U000F199F](bold tokiwa) [$duration](bold yuki) "
 [time]
 disabled = false
 time_format = "%T"
-format = "[\ue384](bold asagi) [$time](bold yuki)"
+format = " [\ue384](bold asagi) [$time](bold yuki)"
