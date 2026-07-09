@@ -50,6 +50,6 @@ keybind = ctrl+shift+k=goto_split:up
 keybind = ctrl+shift+enter=toggle_split_zoom
 
 # カーソル移動の残像
-# custom-shader = ~/dotfiles/ghostty/shaders/cursor-trail-simple.glsl
+ custom-shader = ~/dotfiles/ghostty/shaders/cursor-trail-simple.glsl
 # 軌跡を時間経過で消すために必要
-#custom-shader-animation = true
+custom-shader-animation = true
