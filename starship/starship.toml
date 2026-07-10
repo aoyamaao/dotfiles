@@ -16,7 +16,7 @@ $character"""
 palette = "ao"
 
 [palettes.ao]
-yuki = "#99A9C2"
+yuki = "#C3C5CC"
 hisui = "#38B48B"
 asagi = "#33A6B8"
 tokiwa = "#44B875"
