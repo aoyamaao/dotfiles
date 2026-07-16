@@ -1,30 +1,5 @@
 return {
   {
-    'nvim-treesitter/nvim-treesitter',
-    branch = 'master',
-    build = ':TSUpdate',
-    main = 'nvim-treesitter.configs',
-    opts = {
-      ensure_installed = {
-        'markdown',
-        'markdown_inline',
-        'latex',
-        'astro',
-        'html',
-        'css',
-        'javascript',
-        'typescript',
-        'tsx',
-        'lua',
-        'vim',
-        'vimdoc',
-        'query',
-      },
-      highlight = { enable = true },
-      indent = { enable = true },
-    },
-  },
-  {
     'MeanderingProgrammer/render-markdown.nvim',
     dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-tree/nvim-web-devicons' },
     ft = { 'markdown', 'mdx' },

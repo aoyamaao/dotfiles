@@ -17,5 +17,6 @@ return {
         },
       },
     },
+    { 'lewis6991/ts-install.nvim', opts = { ensure_install = { 'starlark' } } },
   },
 }

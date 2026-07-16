@@ -8,4 +8,5 @@ return {
     'mfussenegger/nvim-lint',
     opts = { linters_by_ft = { sh = { 'shellcheck' }, bash = { 'shellcheck' } } },
   },
+  { 'lewis6991/ts-install.nvim', opts = { ensure_install = { 'bash' } } },
 }

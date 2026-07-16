@@ -13,4 +13,8 @@ return {
       },
     },
   },
+  {
+    'lewis6991/ts-install.nvim',
+    opts = { ensure_install = { 'html', 'css', 'javascript', 'typescript', 'tsx' } },
+  },
 }
