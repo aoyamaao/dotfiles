@@ -37,6 +37,8 @@ cursor-text = #626363
 # 信号機メニュー
 macos-titlebar-style = transparent
 macos-window-shadow = true
+# macOSのOptionキーをターミナルのAltキーとして扱う
+macos-option-as-alt = true
 
 # --- Pane ---
 keybind = cmd+d=new_split:right
