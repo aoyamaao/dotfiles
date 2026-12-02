@@ -1,9 +1,10 @@
+// cursor-trail-simple.glsl
+// Ghostty cursor trail only. No ripple, no distortion.
+
 const float DURATION = 0.16;
 const float THICKNESS = 0.38;
 const float GLOW = 1.15;
 const vec3 TRAIL_COLOR = vec3(0.10, 0.62, 1.00);
-// 同一行内でセル高さのこの倍率(約2セル幅)以内の移動は文字入力とみなす
-const float TYPING_RANGE = 1.25;
 
 float distanceToSegment(vec2 p, vec2 a, vec2 b) {
   vec2 ab = b - a;
@@ -32,11 +33,10 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
   );
 
   float cell = max(iCurrentCursor.z, iCurrentCursor.w);
-  vec2 delta = current - previous;
+  float movement = distance(current, previous);
 
-  // 文字入力では描画しない: 同一行内の小さな移動は軌跡を出さず、
-  // 行をまたぐ移動や行内の大きなジャンプだけ描く
-  if (abs(delta.y) < cell * 0.5 && abs(delta.x) < cell * TYPING_RANGE) {
+  // 同じ位置・ごく小さい変化では描画しない
+  if (movement < cell * 0.2) {
     fragColor = base;
     return;
   }
