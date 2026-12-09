@@ -38,11 +38,11 @@ vim.api.nvim_create_autocmd('FileType', {
   end,
 })
 
--- LuaとVimScriptはインデント幅を2にする
+-- インデント幅を2にする
 api.nvim_create_autocmd('FileType', {
-  pattern = { 'lua', 'vim', 'cpp' },
+  pattern = { 'lua', 'vim', 'cpp', 'nix' },
   group = custom_autocmds,
-  desc = 'Set indent width to 2 for lua and vim files',
+  desc = 'Set indent width to 2',
   callback = function()
     vim.opt_local.shiftwidth = 2
     vim.opt_local.tabstop = 2
