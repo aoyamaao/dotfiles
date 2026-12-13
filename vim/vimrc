@@ -17,6 +17,19 @@ syntax on
 "==============================================================================
 " 2. Plugin Management (vim-plug)
 "==============================================================================
+" vim-plugが未導入の場合は自動でインストールする
+if empty(glob('~/.vim/autoload/plug.vim'))
+  silent !curl -fLo ~/.vim/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+endif
+
+" 未導入のプラグインがあれば起動時にインストールしてvimrcを再読み込みする
+autocmd VimEnter * {
+  if !empty(filter(values(g:plugs), (_, p) => !isdirectory(p.dir)))
+    PlugInstall --sync
+    source $MYVIMRC
+  endif
+}
+
 call plug#begin('~/.vim/plugged')
 
 " --- General Usability ---
