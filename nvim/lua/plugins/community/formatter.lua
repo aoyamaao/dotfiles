@@ -1,3 +1,5 @@
+local language = require('core.language')
+
 return {
   'stevearc/conform.nvim',
   lazy = false,
@@ -12,7 +14,8 @@ return {
     },
   },
   opts = {
-    formatters_by_ft = {},
+    formatters_by_ft = language.formatters_by_ft,
+    formatters = language.formatters,
   },
   config = function(_, opts)
     require('conform').setup(opts)

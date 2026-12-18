@@ -1,18 +1,14 @@
 return {
-  { 'neovim/nvim-lspconfig', opts = { servers = { nixd = {} } } },
-  {
-    'stevearc/conform.nvim',
-    opts = {
-      formatters_by_ft = { nix = { 'nixfmt' } },
-      formatters = {
-        nixfmt = {
-          command = 'nixfmt',
-          args = { '-' },
-          stdin = true,
-        },
-      },
+  filetypes = { 'nix' },
+  lsp = { { name = 'nixd', install = false } },
+  formatters = {
+    {
+      name = 'nixfmt',
+      install = false,
+      -- 引数「-」を省くと、標準入力から読み込む際にnixfmtが警告を出す
+      config = { command = 'nixfmt', args = { '-' }, stdin = true },
     },
   },
-  { 'mfussenegger/nvim-lint', opts = { linters_by_ft = { nix = { 'statix' } } } },
-  { 'lewis6991/ts-install.nvim', opts = { ensure_install = { 'nix' } } },
+  linters = { 'statix' },
+  parsers = { 'nix' },
 }

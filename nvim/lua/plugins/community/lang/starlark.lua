@@ -1,22 +1,9 @@
-vim.filetype.add({
-  extension = {
-    rules = 'bzl',
-  },
-})
-
 return {
-  {
-    'stevearc/conform.nvim',
-    opts = {
-      formatters_by_ft = {
-        bzl = { 'buildifier' },
-      },
-      formatters = {
-        buildifier = {
-          prepend_args = { '-type=build' },
-        },
-      },
-    },
-    { 'lewis6991/ts-install.nvim', opts = { ensure_install = { 'starlark' } } },
+  extensions = { rules = 'bzl' },
+  filetypes = { 'bzl' },
+  formatters = {
+    { name = 'buildifier', config = { prepend_args = { '-type=build' } } },
   },
+  -- BUILDファイルや.bzlファイルをStarlarkとして解析する
+  parsers = { { name = 'starlark', filetypes = { 'bzl' } } },
 }

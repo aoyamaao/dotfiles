@@ -10,17 +10,10 @@ return {
   },
   { 'Bilal2453/luvit-meta', lazy = true },
   {
-    'williamboman/mason.nvim',
-    config = true,
-  },
-  {
-    'williamboman/mason-lspconfig.nvim',
-  },
-  {
     'neovim/nvim-lspconfig',
-    dependencies = { 'williamboman/mason-lspconfig.nvim', 'b0o/schemastore.nvim' },
+    dependencies = { 'mason-org/mason.nvim', 'b0o/schemastore.nvim' },
     opts = {
-      servers = {},
+      servers = require('core.language').servers,
     },
     config = function(_, opts)
       local lsp_core = require('core.lsp')

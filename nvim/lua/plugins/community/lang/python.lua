@@ -1,6 +1,8 @@
 return {
-  { 'neovim/nvim-lspconfig', opts = { servers = { pyright = {} } } },
-  { 'stevearc/conform.nvim', opts = { formatters_by_ft = { python = { 'ruff_format' } } } },
-  { 'mfussenegger/nvim-lint', opts = { linters_by_ft = { python = { 'ruff' } } } },
-  { 'lewis6991/ts-install.nvim', opts = { ensure_install = { 'python' } } },
+  filetypes = { 'python' },
+  lsp = { 'pyright' },
+  -- Conformのruff_formatとnvim-lintのruffは同じ実行ファイルを使う
+  formatters = { { name = 'ruff_format', package = 'ruff' } },
+  linters = { 'ruff' },
+  parsers = { 'python' },
 }

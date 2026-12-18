@@ -15,5 +15,4 @@ vim.opt.rtp:prepend(lazypath)
 
 require('lazy').setup({
   { import = 'plugins.community' },
-  { import = 'plugins.community.lang' },
 }, {})
