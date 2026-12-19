@@ -7,7 +7,6 @@ ${custom.github}\
 $git_branch\
 $git_status\
 $fill\
-$hostname\
 $cmd_duration\
 $time 
 [╰─](bold yuki)\
@@ -22,7 +21,6 @@ hisui = "#38B48B"
 asagi = "#33A6B8"
 tokiwa = "#44B875"
 botan = "#FF5375"
-karashi = "#F6C447"
 # git status
 sora = "#12C4FF"
 midori = "#0CB880"
@@ -79,9 +77,6 @@ conflicted = "[=$count](bold beni) "
 [fill]
 symbol = "─"
 style = "bold yuki"
-
-[hostname]
-format = " [\U000f030b](bold karashi) [$hostname](bold yuki) "
 
 [cmd_duration]
 min_time = 1_000
