@@ -1,0 +1,3 @@
+# Timer
+alias ts='timer start'
+alias tst='timer status'

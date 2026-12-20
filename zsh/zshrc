@@ -78,7 +78,9 @@ source_if ~/.nix-profile/share/zsh-syntax-highlighting/zsh-syntax-highlighting.z
 # ------------------------------------------------------------------------------
 # Aliases
 # ------------------------------------------------------------------------------
-source ~/dotfiles/zsh/aliases/git
+for f in ~/dotfiles/zsh/aliases/*(N-.); do
+  source "$f"
+done
 
 # ------------------------------------------------------------------------------
 # UI
