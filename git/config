@@ -24,11 +24,14 @@
 	prune = true
 
 [diff]
-	tool = vimdiff
+	tool = nvimdiff
 
 [merge]
-	tool = vimdiff
 	conflictstyle = diff3
+	tool = nvimdiff
+
+[mergetool]
+	keepBackup = false
 
 [difftool]
 	prompt = false
