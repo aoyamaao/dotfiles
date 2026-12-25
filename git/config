@@ -25,10 +25,12 @@
 
 [diff]
 	tool = nvimdiff
+	algorithm = histogram
+	colorMoved = default
 
 [merge]
-	conflictstyle = diff3
 	tool = nvimdiff
+	conflictstyle = zdiff3
 
 [mergetool]
 	keepBackup = false
