@@ -9,6 +9,10 @@
 [core]
 	editor = nvim
 	quotePath = false
+	pager = delta
+
+[interactive]
+	diffFilter = delta --color-only
 
 [commit]
 	verbose = true
@@ -28,3 +32,21 @@
 
 [difftool]
 	prompt = false
+
+[delta]
+	navigate = true
+	line-numbers = true
+	side-by-side = true
+
+	syntax-theme = Catppuccin Macchiato
+	line-numbers-zero-style = "#3b4261"
+
+	minus-style = syntax "#4b2a3d"
+	minus-emph-style = syntax "#6b2e43"
+	line-numbers-minus-style = "#e26a75"
+	line-numbers-left-style = "#3b4261"
+
+	plus-style = syntax "#1f4d4d"
+	plus-emph-style = syntax "#1d685b"
+	line-numbers-plus-style = "#41a6b5"
+	line-numbers-right-style = "#3b4261"
