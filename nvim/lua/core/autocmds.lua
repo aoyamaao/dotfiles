@@ -21,6 +21,21 @@ api.nvim_create_autocmd('FileType', {
 --=================================================================
 -- Markdown/Astro用：リスト自動継続
 --=================================================================
+local function continue_numbered_list()
+  local line = api.nvim_get_current_line()
+  local number, text = line:match('^%s*(%d+)%.%s+(.*)$')
+  if not number or #number > 9 or vim.fn.col('.') <= #line then
+    return api.nvim_feedkeys(vim.keycode('<CR>'), 'in', false)
+  end
+  if text == '' then
+    return api.nvim_set_current_line('')
+  end
+
+  -- AstroのEnterによる再インデントを避け、元の字下げを保つ。
+  local next_item = vim.keycode('<C-j>') .. (tonumber(number) + 1) .. '. '
+  api.nvim_feedkeys(next_item, 'in', false)
+end
+
 vim.api.nvim_create_autocmd('FileType', {
   pattern = { 'markdown', 'mdx', 'markdown.mdx', 'astro' },
   group = custom_autocmds,
@@ -35,6 +50,10 @@ vim.api.nvim_create_autocmd('FileType', {
     -- どの記号を継続対象にするか
     -- b: 記号の後に半角スペースが必要という意味
     vim.opt_local.comments = 'b:-,b:*'
+
+    vim.keymap.set('i', '<CR>', continue_numbered_list, { buffer = true })
+    local undo = vim.b.undo_ftplugin
+    vim.b.undo_ftplugin = (undo and undo .. ' | ' or '') .. 'silent! iunmap <buffer> <CR>'
   end,
 })
 
