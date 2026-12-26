@@ -1,5 +1,8 @@
 local M = {}
 
+-- 診断メッセージを右側に表示する
+vim.diagnostic.config({ virtual_text = true })
+
 -- LSPサーバーがアタッチされた際の共通設定
 M.on_attach = function(_, bufnr)
   local nmap = function(keys, func, desc)
