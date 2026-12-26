@@ -17,7 +17,11 @@ return {
       },
       pickers = {
         registers = { theme = 'cursor' },
-        diagnostics = { theme = 'ivy' },
+        diagnostics = {
+          theme = 'ivy',
+          line_width = 'full',
+          wrap_results = true,
+        },
         find_files = {
           find_command = { 'fd', '--type', 'f', '--hidden', '--exclude', '.git' },
         },
