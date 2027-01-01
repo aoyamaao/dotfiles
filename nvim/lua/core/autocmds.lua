@@ -59,7 +59,7 @@ vim.api.nvim_create_autocmd('FileType', {
 
 -- インデント幅を2にする
 api.nvim_create_autocmd('FileType', {
-  pattern = { 'lua', 'vim', 'cpp', 'nix', 'markdown' },
+  pattern = { 'lua', 'vim', 'c', 'cpp', 'nix', 'markdown' },
   group = custom_autocmds,
   desc = 'Set indent width to 2',
   callback = function()
